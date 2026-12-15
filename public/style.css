@@ -1,0 +1,228 @@
+/* style.css - layout, colours and responsive design */
+
+/* Colour palette: green, cream and white */
+:root {
+    --green-900: #143d2b;
+    --green-700: #1f6b47;
+    --green-100: #e3f0e6;
+    --cream: #f8f4e9;
+    --white: #ffffff;
+    --text: #23332b;
+    --muted: #64746b;
+    --border: #d9ded3;
+    --red: #b3261e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.55;
+}
+
+h1, h2, caption { font-family: "Fraunces", Georgia, serif; font-weight: 600; }
+
+/* ---------- Registration page: two columns ---------- */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 48px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    align-items: start;
+}
+
+.intro {
+    position: sticky;
+    top: 40px;
+    background: var(--green-900);
+    color: var(--cream);
+    border-radius: 24px;
+    padding: 44px 36px;
+}
+.brand { font-size: .85rem; font-weight: 500; color: #b9d7c4; margin-bottom: 28px; }
+.intro h1 { font-size: clamp(2.2rem, 4.2vw, 3.3rem); line-height: 1.1; }
+.intro h1 span { display: block; color: #a8d8a0; }
+.lead { margin: 20px 0 28px; color: #dce8df; }
+.event-list { list-style: none; }
+.event-list li { padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, .14); font-size: .95rem; }
+
+.card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 12px 40px rgba(20, 61, 43, .09);
+}
+.card h2 { font-size: 1.6rem; color: var(--green-900); }
+.hint { color: var(--muted); font-size: .9rem; margin-bottom: 22px; }
+
+/* ---------- Form fields ---------- */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+.full { grid-column: 1 / -1; }
+.field { border: 0; min-width: 0; }
+
+.field > label:not(.check), legend {
+    display: block;
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: 6px;
+}
+
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 16px;
+    font: inherit;
+    color: var(--text);
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    transition: border-color .2s, box-shadow .2s;
+}
+textarea { resize: vertical; }
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(31, 107, 71, .18);
+}
+
+/* Gender options shown as rounded pills */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { position: relative; cursor: pointer; }
+.pill input { position: absolute; opacity: 0; }
+.pill span {
+    display: block;
+    padding: 9px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    font-size: .92rem;
+    transition: .2s;
+}
+.pill input:checked + span { background: var(--green-700); border-color: var(--green-700); color: var(--white); }
+.pill input:focus-visible + span { outline: 3px solid var(--green-900); outline-offset: 2px; }
+
+.check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.check input { width: 19px; height: 19px; accent-color: var(--green-700); }
+.terms-text { font-size: .85rem; color: var(--muted); margin: 4px 0 0 29px; }
+.terms-text summary { cursor: pointer; color: var(--green-700); }
+
+/* ---------- Error messages ---------- */
+.error { display: block; min-height: 20px; color: var(--red); font-size: .82rem; margin-top: 3px; }
+.invalid input[type="text"], .invalid input[type="email"], .invalid input[type="tel"],
+.invalid input[type="number"], .invalid input[type="date"], .invalid select,
+.invalid textarea, .invalid .pill span { border-color: var(--red); }
+.under { display: flex; justify-content: space-between; gap: 12px; }
+.counter { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.alert {
+    background: #fdecea;
+    color: var(--red);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-weight: 500;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 2px solid var(--green-700);
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background-color .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 61, 43, .25); }
+.btn:focus-visible { outline: 3px solid var(--green-900); outline-offset: 3px; }
+.btn:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: none; }
+.btn-primary { background: var(--green-700); color: var(--white); }
+.btn-primary:hover { background: var(--green-900); border-color: var(--green-900); }
+.btn-outline { background: var(--white); color: var(--green-700); }
+.btn-outline:hover { background: var(--green-100); }
+.btn-wide { width: 100%; margin-top: 16px; }
+
+/* ---------- Success and error pages ---------- */
+.result { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+.status { text-align: center; margin-bottom: 26px; }
+.status h1 { color: var(--green-900); font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 12px 0 6px; }
+.ref {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 16px;
+    background: var(--green-100);
+    border-radius: 999px;
+    font-size: .88rem;
+}
+
+.tick { width: 84px; height: 84px; fill: none; }
+.tick circle { fill: var(--green-700); }
+.tick path {
+    stroke: var(--white);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 50;
+    animation: draw .7s ease-out;
+}
+@keyframes draw { from { stroke-dashoffset: 50; } to { stroke-dashoffset: 0; } }
+
+.details { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.details caption { text-align: left; font-size: 1.2rem; color: var(--green-900); padding-bottom: 8px; }
+.details th, .details td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;   /* long words cannot break the layout */
+}
+.details th { width: 36%; color: var(--muted); font-weight: 500; }
+.details tr:nth-child(odd) { background: #fbf9f2; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 28px; }
+.server-note { margin-top: 20px; text-align: center; font-size: .78rem; color: var(--muted); }
+.error-list { background: #fdecea; color: var(--red); border-radius: 14px; padding: 18px 18px 18px 38px; }
+
+/* ---------- Mobile and tablet ---------- */
+@media (max-width: 880px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; }
+    .intro { position: static; padding: 30px 24px; }
+    .event-list { display: none; }
+    .lead { margin-bottom: 0; }
+}
+@media (max-width: 560px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .card { padding: 22px 18px; }
+    .result { padding: 16px; }
+    .details th, .details td { display: block; width: 100%; }
+    .details th { border-bottom: 0; padding-bottom: 0; }
+    .details tr { display: block; }
+    .actions .btn { width: 100%; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Printing: keep only the registration details ---------- */
+@media print {
+    @page { margin: 14mm; }
+    body { background: var(--white); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .actions, .server-note { display: none; }
+    .result { max-width: 100%; padding: 0; }
+    .card { box-shadow: none; padding: 0; }
+    .tick { width: 52px; height: 52px; }
+    .tick path { animation: none; }
+    .status { margin-bottom: 14px; }
+    .details th, .details td { display: table-cell; padding: 7px 10px; }
+    .details th { width: 32%; border-bottom: 1px solid var(--border); }
+    .details tr { display: table-row; break-inside: avoid; }
+}
