@@ -1,14 +1,11 @@
 
-FROM dunglas/frankenphp:1-php8.4-alpine
+FROM php:8.2-apache
 
-WORKDIR /app
+RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
+    && sed -i 's/:80>/:10000>/' /etc/apache2/sites-available/000-default.conf
 
-COPY Caddyfile /etc/caddy/Caddyfile
-
-COPY public/ /app/public/
-
-ENV PORT=10000
+COPY public/ /var/www/html/
 
 EXPOSE 10000
 
-CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+CMD ["apache2-foreground"]
